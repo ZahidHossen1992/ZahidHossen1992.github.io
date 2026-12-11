@@ -133,8 +133,8 @@
         <div class="panel reveal">
           <div class="contact-item"><span class="contact-icon">in</span><div><small>LINKEDIN</small><strong><a href="https://www.linkedin.com/in/zahid-hossen-9895b0449/" target="_blank" rel="noopener">linkedin.com/in/zahid-hossen-9895b0449</a></strong></div></div>
           <div class="contact-item"><span class="contact-icon">gh</span><div><small>GITHUB</small><strong><a href="https://github.com/zahidhossen1992" target="_blank" rel="noopener">github.com/zahidhossen1992</a></strong></div></div>
-          <div class="contact-item"><span class="contact-icon">@</span><div><small>EMAIL</small><strong><a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></strong></div></div>
-          <p class="form-note" style="margin-top:18px">Replace the email placeholder with your real professional email before publishing.</p>
+          <div class="contact-item"><span class="contact-icon">@</span><div><small>EMAIL</small><strong><a href="mailto:jahidhassanroni@gmail.com">jahidhassanroni@gmail.com</a></strong></div></div>
+          <p class="form-note" style="margin-top:18px">For professional inquiries, use the email address above.</p>
         </div>
         <form class="panel contact-form reveal" id="contactForm">
           <input class="field" id="name" type="text" placeholder="Your name" required>
@@ -166,7 +166,7 @@
   function runCommand(raw){const cmd=raw.trim().toLowerCase();const prompt=document.createElement('div');prompt.className='line';prompt.innerHTML='<span class="green">visitor@zahid:~$</span> '+escapeHtml(raw);output.appendChild(prompt);if(cmd==='clear'){output.innerHTML='';return}const lines=responses[cmd]||[cmd?'Command not found: '+cmd+'. Type "help".':''];lines.forEach(line=>{const div=document.createElement('div');div.className='line';div.textContent=line;output.appendChild(div)});output.scrollTop=output.scrollHeight}
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){runCommand(input.value);input.value=''}});
-  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const recipient='YOUR_EMAIL@example.com';if(recipient.includes('YOUR_EMAIL')){alert('Please replace YOUR_EMAIL@example.com in the HTML with your real email address first.');return}const subject=encodeURIComponent('Portfolio contact from '+document.getElementById('name').value);const body=encodeURIComponent('From: '+document.getElementById('name').value+' ('+document.getElementById('email').value+')\n\n'+document.getElementById('message').value);window.location.href=`mailto:${recipient}?subject=${subject}&body=${body}`});
+  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const recipient='jahidhassanroni@gmail.com';const subject=encodeURIComponent('Portfolio contact from '+document.getElementById('name').value);const body=encodeURIComponent('From: '+document.getElementById('name').value+' ('+document.getElementById('email').value+')\n\n'+document.getElementById('message').value);window.location.href=`mailto:${recipient}?subject=${subject}&body=${body}`});
 </script>
 </body>
 </html>
