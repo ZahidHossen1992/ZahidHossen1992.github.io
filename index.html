@@ -1,172 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zahid Hossen — aspiring ethical hacker and cybersecurity enthusiast focused on web security, penetration testing and vulnerability research.">
-  <meta name="theme-color" content="#080d12">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zahid Hossen | Cybersecurity Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#080d12;--panel:#0d151d;--panel2:#101c25;--line:#1b303a;--text:#e7f1f2;--muted:#91a5aa;--green:#00f5a0;--blue:#45c8ff;--mono:"Fira Code",monospace;--sans:"DM Sans",sans-serif;--max:1120px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 0%,rgba(0,245,160,.09),transparent 35%),radial-gradient(ellipse at 95% 35%,rgba(69,200,255,.07),transparent 30%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,42px 42px,42px 42px}
-    a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}.mono{font-family:var(--mono)}.green{color:var(--green)}.muted{color:var(--muted)}
-    .nav{position:sticky;top:0;z-index:20;background:rgba(8,13,18,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(27,48,58,.8)}.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font:600 17px var(--mono);letter-spacing:-1px}.brand b{color:var(--green)}.nav-links{display:flex;gap:27px;align-items:center;font-size:13px;color:#b5c6ca}.nav-links a:hover{color:var(--green)}.nav-cta{border:1px solid rgba(0,245,160,.5);padding:9px 14px;border-radius:6px;color:var(--green)}
-    .menu-btn{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:18px}
-    .hero{padding:92px 0 82px;min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:38px}.eyebrow{font:12px var(--mono);color:var(--green);letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--green)}h1{font-size:clamp(46px,7vw,76px);line-height:1.06;letter-spacing:-3.5px;margin:22px 0 16px}h1 span{color:var(--green)}.hero h2{font-size:clamp(18px,2vw,23px);font-weight:500;color:#b8c9cd;margin:0 0 18px}.hero-copy{max-width:620px;color:var(--muted);font-size:16px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:6px;font-weight:700;font-size:13px;transition:.25s;border:1px solid var(--line)}.btn-primary{background:var(--green);color:#06130e;border-color:var(--green)}.btn-primary:hover{box-shadow:0 0 26px rgba(0,245,160,.28);transform:translateY(-2px)}.btn-ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
-    .hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:30px}.tag{font:11px var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:4px;color:#9db1b6;background:rgba(13,21,29,.65)}
-    .hero-art{position:relative;width:100%;max-width:540px;justify-self:end;border:1px solid rgba(0,245,160,.42);border-radius:14px;padding:7px;background:linear-gradient(145deg,rgba(0,245,160,.14),rgba(10,18,25,.9));box-shadow:0 20px 65px rgba(0,0,0,.38),0 0 42px rgba(0,245,160,.12);overflow:hidden}.hero-art:after{content:"";position:absolute;inset:7px;border:1px solid rgba(0,245,160,.16);border-radius:9px;pointer-events:none}.hero-art img{display:block;width:100%;height:auto;border-radius:9px;}
-    .terminal{border:1px solid #24404a;border-radius:10px;background:rgba(10,18,25,.94);box-shadow:0 25px 80px rgba(0,0,0,.35),0 0 45px rgba(0,245,160,.06);overflow:hidden;transform:perspective(900px) rotateY(-4deg)}.term-top{height:42px;background:#111e27;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#37515a}.dot:first-child{background:#ff6b6b}.dot:nth-child(2){background:#ffc857}.dot:nth-child(3){background:var(--green)}.term-title{margin-left:auto;font:10px var(--mono);color:#71878d}.term-body{padding:22px 21px 25px;font:12px/2 var(--mono);min-height:285px;color:#a9bdc1}.prompt{color:var(--green)}.term-out{color:#d9e6e8}.term-blue{color:var(--blue)}.cursor{display:inline-block;width:7px;height:14px;background:var(--green);vertical-align:middle;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
-    section{padding:82px 0}.section-head{margin-bottom:34px}.kicker{font:11px var(--mono);color:var(--green);letter-spacing:1.6px}.section-title{font-size:clamp(29px,4vw,40px);letter-spacing:-1.4px;margin:8px 0}.section-desc{color:var(--muted);max-width:650px;margin:0}.grid{display:grid;gap:17px}.about-grid{grid-template-columns:1.1fr .9fr}.panel{background:linear-gradient(145deg,rgba(16,28,37,.92),rgba(10,18,25,.92));border:1px solid var(--line);border-radius:9px;padding:25px}.panel p{color:var(--muted);margin:0 0 13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:19px;border:1px solid var(--line);border-radius:7px;background:rgba(5,12,17,.4)}.stat strong{display:block;color:var(--green);font:600 25px var(--mono)}.stat span{font-size:12px;color:var(--muted)}
-    .skills-grid{grid-template-columns:repeat(3,1fr)}.skill-card{padding:21px;border:1px solid var(--line);border-radius:8px;background:rgba(13,21,29,.78);transition:.25s}.skill-card:hover,.project:hover{border-color:rgba(0,245,160,.45);transform:translateY(-4px)}.skill-icon{font:22px var(--mono);color:var(--green)}.skill-card h3{font-size:16px;margin:12px 0 7px}.skill-card p{font-size:13px;color:var(--muted);margin:0}
-    .project-grid{grid-template-columns:repeat(2,1fr)}.project{border:1px solid var(--line);border-radius:9px;background:rgba(13,21,29,.8);padding:23px;transition:.25s}.project-top{display:flex;align-items:center;justify-content:space-between}.folder{font:26px var(--mono);color:var(--green)}.project-label{font:10px var(--mono);color:var(--blue);border:1px solid rgba(69,200,255,.25);padding:5px 8px;border-radius:4px}.project h3{font-size:18px;margin:17px 0 8px}.project p{font-size:13px;color:var(--muted);margin:0 0 17px}.stack{display:flex;gap:7px;flex-wrap:wrap}.stack span{font:10px var(--mono);color:#9eb3b8;background:#12212a;padding:5px 7px;border-radius:3px}
-    .journey-grid{grid-template-columns:repeat(3,1fr)}.journey{border-left:2px solid var(--green);padding:2px 0 2px 18px}.journey small{font:10px var(--mono);color:var(--green)}.journey h3{font-size:16px;margin:7px 0}.journey p{font-size:13px;color:var(--muted);margin:0}
-    .terminal-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}.terminal-live{border:1px solid #24404a;background:#071017;border-radius:8px;padding:18px;font:12px/2 var(--mono);min-height:205px}.terminal-live .line{color:#a9bdc1}.terminal-live input{background:none;border:0;outline:0;color:var(--green);font:inherit;width:60%;min-width:100px}.terminal-help{font-size:12px;color:var(--muted);margin-top:10px}
-    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}.contact-item{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.contact-item:last-child{border:0}.contact-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--green);font-family:var(--mono)}.contact-item small{display:block;color:var(--muted);font-size:11px}.contact-item strong{font-size:13px;font-weight:600;overflow-wrap:anywhere}.contact-form{display:grid;gap:12px}.field{width:100%;background:#09131a;border:1px solid var(--line);border-radius:5px;padding:13px;color:var(--text);font:13px var(--sans);outline:none}.field:focus{border-color:var(--green)}textarea.field{min-height:120px;resize:vertical}.form-note{font-size:11px;color:var(--muted)}
-    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:11px var(--mono)}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.backtop{color:var(--green)}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:34px;padding-top:75px}.hero-art{justify-self:center;max-width:560px}.about-grid,.terminal-section,.contact-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.journey-grid{grid-template-columns:1fr}.hero{min-height:auto}}
-    @media(max-width:600px){.container{width:min(100% - 30px,var(--max))}.nav-inner{height:64px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#0b141b;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}.nav-cta{display:inline-block}h1{letter-spacing:-2.5px}.hero{padding:65px 0}.skills-grid,.project-grid{grid-template-columns:1fr}section{padding:62px 0}.panel{padding:20px}.term-body{font-size:10px;padding:17px}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:21px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    :root {
+      --bg: #070b12;
+      --panel: #0d1522;
+      --panel-2: #111c2d;
+      --border: #1e2f4a;
+      --text: #e6eefc;
+      --muted: #8ea4c8;
+      --accent: #00e676;
+      --accent-soft: rgba(0, 230, 118, 0.12);
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 1.15rem; color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
+    }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 2.7rem; line-height: 1.15; margin-bottom: 10px; }
+    .hero h2 { font-size: 1.25rem; color: var(--cyan); font-weight: 500; margin-bottom: 18px; }
+    .hero p { color: var(--muted); max-width: 58ch; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .btn {
+      padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); transition: 0.2s; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #04130a; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline { background: var(--panel); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .meta-strip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .hero-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hero-card img {
+      width: 100%; height: auto; display: block; border-radius: 12px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .sec-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem; color: var(--accent); letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .sec-title { font-size: 1.9rem; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); max-width: 64ch; margin-bottom: 30px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; }
+    .quote {
+      margin-top: 18px; padding: 14px 18px;
+      border-left: 3px solid var(--accent);
+      background: var(--panel); border-radius: 0 8px 8px 0;
+      font-style: italic; color: var(--text);
+    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-box {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .stat-box strong {
+      display: block; font-size: 1.35rem; color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .stat-box span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Grid Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; transition: 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem; color: var(--cyan); margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 6px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #05080f; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .term-bar {
+      background: var(--panel); padding: 10px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .term-body { padding: 18px; min-height: 220px; font-size: 0.9rem; }
+    .term-line { margin-bottom: 8px; white-space: pre-wrap; }
+    .prompt { color: var(--accent); }
+    .term-input-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .term-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: inherit; font-size: 0.9rem;
+    }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .contact-item {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 12px;
+    }
+    .contact-item small {
+      display: block; color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+    }
+    .contact-item strong { font-size: 0.98rem; }
+    form.contact-form {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    input, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 0.92rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0;
+      color: var(--muted); font-size: 0.85rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.1rem; }
+    }
   </style>
 </head>
 <body>
-<header class="nav">
-  <div class="container nav-inner">
-    <a class="brand" href="#home"><b>&lt;</b> zahid.dev <b>/&gt;</b></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#terminal">Terminal</a><a class="nav-cta" href="#contact">Contact ↗</a>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">&lt; zahid.dev /&gt;</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact">Contact ↗</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="container hero" id="home">
+<main class="container">
+  <!-- HERO -->
+  <div class="hero">
     <div>
-      <div class="eyebrow">Cybersecurity portfolio</div>
-      <h1>Hi, I'm <span>Zahid Hossen.</span></h1>
-      <h2>Aspiring Ethical Hacker <span class="green">|</span> Cybersecurity Enthusiast</h2>
-      <p class="hero-copy">I’m building practical skills in cybersecurity, web application security and penetration testing. I enjoy learning how systems work, identifying weaknesses in authorized environments, and helping make digital spaces safer.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Explore Projects <span>↗</span></a>
-        <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+      <span class="badge">CYBERSECURITY PORTFOLIO</span>
+      <h1>Hi, I'm Zahid Hossen.</h1>
+      <h2>Aspiring Ethical Hacker | Bug Bounty &amp; Web Security Researcher</h2>
+      <p>
+        I build practical skills in cybersecurity, web application security, API testing, and penetration testing. I enjoy analyzing how systems work, identifying vulnerabilities in authorized environments, and helping make digital spaces safer.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
       </div>
-      <div class="hero-tags"><span class="tag">CSEH · IN PROGRESS</span><span class="tag">PRACTICAL · INTERMEDIATE</span><span class="tag">BANGLADESH</span></div>
+      <div class="meta-strip">CSEH · IN PROGRESS &nbsp;|&nbsp; PRACTICAL · HANDS-ON &nbsp;|&nbsp; BANGLADESH</div>
     </div>
-    <div class="hero-art reveal">
-      <img src="zahid-cyber-profile.webp" alt="Zahid Hossen — cybersecurity portfolio portrait" fetchpriority="high" decoding="async">
+    <div class="hero-card">
+      <img src="zahid-cyber-profile.webp" alt="Zahid Hossen — cybersecurity portfolio portrait" />
     </div>
-  </section>
+  </div>
 
+  <!-- ABOUT -->
   <section id="about">
-    <div class="container">
-      <div class="section-head reveal"><div class="kicker">01 / ABOUT ME</div><h2 class="section-title">Curiosity drives <span class="green">security.</span></h2><p class="section-desc">A little about who I am, what I’m learning, and the direction I’m working toward.</p></div>
-      <div class="grid about-grid">
-        <div class="panel reveal">
-          <p>I’m Zahid Hossen, an aspiring ethical hacker with an interest in understanding and improving digital security. I’m currently studying the Certified Security and Ethical Hacking (CSEH) course and building hands-on experience through guided labs and practical exercises.</p>
-          <p>My current focus includes networking fundamentals, Linux, information gathering and web application security. I believe responsible security work starts with permission, curiosity and a commitment to continuous learning.</p>
-          <p class="green mono" style="font-size:12px;margin:18px 0 0">“Learn ethically. Test responsibly. Secure continuously.”</p>
+    <div class="sec-kicker">01 / ABOUT ME</div>
+    <h2 class="sec-title">Curiosity drives security.</h2>
+    <div class="about-grid">
+      <div>
+        <p style="color: var(--muted); margin-bottom: 14px;">
+          I'm Zahid Hossen, an aspiring ethical hacker focused on understanding and strengthening web and API security. I am currently pursuing the Certified Security and Ethical Hacking (CSEH) course while practicing hands-on vulnerability research on Kali Linux, TryHackMe, and authorized bug bounty programs.
+        </p>
+        <p style="color: var(--muted);">
+          My core focus includes reconnaissance automation, web application vulnerabilities (XSS, CSRF, IDOR/BOLA), API security testing, and clear vulnerability reporting.
+        </p>
+        <div class="quote">“Learn ethically. Test responsibly. Secure continuously.”</div>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <strong>CSEH</strong>
+          <span>Security &amp; Ethical Hacking</span>
         </div>
-        <div class="stats reveal">
-          <div class="stat"><strong>01</strong><span>Course: CSEH in progress</span></div>
-          <div class="stat"><strong>INT.</strong><span>Practical experience level</span></div>
-          <div class="stat"><strong>Web</strong><span>Current learning focus</span></div>
-          <div class="stat"><strong>∞</strong><span>Learning mindset</span></div>
+        <div class="stat-box">
+          <strong>WEB / API</strong>
+          <span>Primary Testing Focus</span>
+        </div>
+        <div class="stat-box">
+          <strong>KALI</strong>
+          <span>Daily Lab Environment</span>
+        </div>
+        <div class="stat-box">
+          <strong>∞</strong>
+          <span>Continuous Learning</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
-    <div class="container">
-      <div class="section-head reveal"><div class="kicker">02 / SKILLS & FOCUS</div><h2 class="section-title">Areas I’m <span class="green">developing.</span></h2><p class="section-desc">A snapshot of the topics I’m studying and practicing. This list should grow as I complete more labs and projects.</p></div>
-      <div class="grid skills-grid">
-        <article class="skill-card reveal"><div class="skill-icon">⌘_</div><h3>Linux & Networking</h3><p>Command line, system basics, TCP/IP, DNS, ports and network fundamentals.</p></article>
-        <article class="skill-card reveal"><div class="skill-icon">⌕</div><h3>Reconnaissance</h3><p>Learning information gathering, asset discovery and OSINT workflows.</p></article>
-        <article class="skill-card reveal"><div class="skill-icon">⛨</div><h3>Web Security</h3><p>Studying common web vulnerabilities and secure application concepts.</p></article>
-        <article class="skill-card reveal"><div class="skill-icon">{ }</div><h3>Penetration Testing</h3><p>Practicing structured testing methodology in authorized lab environments.</p></article>
-        <article class="skill-card reveal"><div class="skill-icon">⌁</div><h3>Security Tools</h3><p>Building familiarity with tools such as Nmap, Burp Suite and Wireshark.</p></article>
-        <article class="skill-card reveal"><div class="skill-icon">◎</div><h3>Research & Reporting</h3><p>Documenting findings clearly, explaining impact and suggesting remediation.</p></article>
+    <div class="sec-kicker">02 / SKILLS &amp; FOCUS</div>
+    <h2 class="sec-title">Areas I'm developing.</h2>
+    <p class="sec-sub">Core technical domains and offensive security tools I actively practice in authorized labs.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-tag">⌘_ INFRASTRUCTURE</div>
+        <h3>Linux &amp; Networking</h3>
+        <p>Kali Linux CLI, Bash scripting, TCP/IP, DNS enumeration, ports, HTTP/HTTPS protocols, and network fundamentals.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">⌕ ASSET DISCOVERY</div>
+        <h3>Reconnaissance</h3>
+        <p>Subdomain enumeration, live host probing, parameter discovery, Google/GitHub dorking, and attack surface mapping.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">⛨ OWASP TOP 10</div>
+        <h3>Web &amp; API Security</h3>
+        <p>Testing for XSS, CSRF, IDOR/BOLA, JWT misconfigurations, authentication bypass, and access control flaws.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">{ } METHODOLOGY</div>
+        <h3>Penetration Testing</h3>
+        <p>Structured manual and automated testing workflows inside authorized lab environments and bug bounty scopes.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">⌁ ARSENAL</div>
+        <h3>Security Tools</h3>
+        <p>Hands-on experience with Burp Suite, Nmap, Wireshark, ffuf, XSStrike, jwt_tool, Arjun, Subfinder, and httpx.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">◎ DOCUMENTATION</div>
+        <h3>Research &amp; Reporting</h3>
+        <p>Writing clear, reproducible Proof-of-Concept (PoC) reports explaining business impact and remediation steps.</p>
       </div>
     </div>
   </section>
 
+  <!-- PROJECTS -->
   <section id="projects">
-    <div class="container">
-      <div class="section-head reveal"><div class="kicker">03 / PROJECTS</div><h2 class="section-title">Hands-on <span class="green">practice.</span></h2><p class="section-desc">Selected work and learning exercises. Replace these sample cards with your real GitHub repositories, lab write-ups and screenshots.</p></div>
-      <div class="grid project-grid">
-        <article class="project reveal"><div class="project-top"><span class="folder">▱</span><span class="project-label">LAB / NETWORKING</span></div><h3>Network Reconnaissance Lab</h3><p>A learning lab documenting host discovery, port scanning concepts and basic service enumeration in a controlled environment.</p><div class="stack"><span>Nmap</span><span>Linux</span><span>Networking</span></div></article>
-        <article class="project reveal"><div class="project-top"><span class="folder">▱</span><span class="project-label">LAB / WEB SECURITY</span></div><h3>Web Application Security Notes</h3><p>Structured notes on common web risks, testing methodology, evidence collection and practical remediation guidance.</p><div class="stack"><span>Web Security</span><span>OWASP</span><span>Research</span></div></article>
-        <article class="project reveal"><div class="project-top"><span class="folder">▱</span><span class="project-label">LEARNING / LINUX</span></div><h3>Linux Command Practice</h3><p>A collection of command-line exercises covering files, permissions, processes and useful system administration basics.</p><div class="stack"><span>Kali Linux</span><span>Bash</span><span>CLI</span></div></article>
-        <article class="project reveal"><div class="project-top"><span class="folder">▱</span><span class="project-label">DOCUMENTATION</span></div><h3>Security Learning Journal</h3><p>My ongoing record of cybersecurity concepts, lab observations, lessons learned and responsible security practices.</p><div class="stack"><span>Markdown</span><span>GitHub</span><span>Write-ups</span></div></article>
-      </div>
-      <p class="muted mono" style="font-size:11px;margin-top:18px">NOTE: These are starter project descriptions, not claims of completed client work. Update them with your actual work before publishing.</p>
-    </div>
-  </section>
-
-  <section id="journey">
-    <div class="container">
-      <div class="section-head reveal"><div class="kicker">04 / LEARNING JOURNEY</div><h2 class="section-title">Always <span class="green">learning.</span></h2><p class="section-desc">My current development path in cybersecurity.</p></div>
-      <div class="grid journey-grid">
-        <div class="journey reveal"><small>PHASE 01 · FOUNDATIONS</small><h3>Build the fundamentals</h3><p>Strengthen Linux, networking, operating systems and security basics.</p></div>
-        <div class="journey reveal"><small>PHASE 02 · CURRENT</small><h3>CSEH course</h3><p>Currently progressing through the CSEH course with intermediate practical experience.</p></div>
-        <div class="journey reveal"><small>PHASE 03 · NEXT</small><h3>More labs & write-ups</h3><p>Complete authorized practice labs, document findings and build a verified project portfolio.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="terminal">
-    <div class="container terminal-section">
-      <div class="section-head reveal"><div class="kicker">05 / INTERACTIVE TERMINAL</div><h2 class="section-title">Explore my <span class="green">terminal.</span></h2><p class="section-desc">A small interactive portfolio terminal. Try <span class="green mono">help</span>, <span class="green mono">about</span>, <span class="green mono">skills</span>, <span class="green mono">projects</span> or <span class="green mono">contact</span>.</p></div>
-      <div class="reveal"><div class="terminal-live" id="terminalOutput" aria-live="polite"><div class="line">ZahidOS Portfolio Terminal v1.0</div><div class="line">Type <span class="green">help</span> to see available commands.</div></div><div class="mono" style="font-size:12px;color:var(--green);margin-top:9px">visitor@zahid:~$ <input id="terminalInput" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="type a command..."></div><div class="terminal-help">Tip: press Enter to run a command. This terminal is a portfolio demo, not a real shell.</div></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="section-head reveal"><div class="kicker">06 / CONTACT</div><h2 class="section-title">Let’s connect & <span class="green">learn.</span></h2><p class="section-desc">Open to connecting with cybersecurity learners, professionals and people working on responsible security.</p></div>
-      <div class="contact-grid">
-        <div class="panel reveal">
-          <div class="contact-item"><span class="contact-icon">in</span><div><small>LINKEDIN</small><strong><a href="https://www.linkedin.com/in/zahid-hossen-9895b0449/" target="_blank" rel="noopener">linkedin.com/in/zahid-hossen-9895b0449</a></strong></div></div>
-          <div class="contact-item"><span class="contact-icon">gh</span><div><small>GITHUB</small><strong><a href="https://github.com/zahidhossen1992" target="_blank" rel="noopener">github.com/zahidhossen1992</a></strong></div></div>
-          <div class="contact-item"><span class="contact-icon">@</span><div><small>EMAIL</small><strong><a href="mailto:jahidhassanroni@gmail.com">jahidhassanroni@gmail.com</a></strong></div></div>
-          <p class="form-note" style="margin-top:18px">For professional inquiries, use the email address above.</p>
+    <div class="sec-kicker">03 / PROJECTS</div>
+    <h2 class="sec-title">Hands-on practice &amp; labs.</h2>
+    <p class="sec-sub">Practical security workflows, automation pipelines, and vulnerability research labs built on Kali Linux.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-tag">▱ RECONNAISSANCE / AUTOMATION</div>
+        <h3>Automated Subdomain &amp; API Recon Pipeline</h3>
+        <p>Built a fast reconnaissance workflow using Subfinder and httpx to discover live subdomains, status codes, page titles, and hidden API endpoints on authorized targets.</p>
+        <div class="tags">
+          <span class="tag">Subfinder</span>
+          <span class="tag">httpx</span>
+          <span class="tag">Bash</span>
+          <span class="tag">Recon</span>
         </div>
-        <form class="panel contact-form reveal" id="contactForm">
-          <input class="field" id="name" type="text" placeholder="Your name" required>
-          <input class="field" id="email" type="email" placeholder="Your email" required>
-          <textarea class="field" id="message" placeholder="Your message..." required></textarea>
-          <button class="btn btn-primary" type="submit">Prepare Email ↗</button>
-          <div class="form-note">This form opens your email app. Add your email address in the code first.</div>
-        </form>
+      </div>
+      <div class="card">
+        <div class="card-tag">▱ WEB SECURITY / XSS</div>
+        <h3>XSS &amp; WAF Bypass Lab Write-ups</h3>
+        <p>Practiced Reflected and Stored XSS exploitation, custom HTML5 event-handler payload crafting, and automated parameter fuzzing using XSStrike in controlled environments.</p>
+        <div class="tags">
+          <span class="tag">XSStrike</span>
+          <span class="tag">WAF Bypass</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">OWASP</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-tag">▱ API SECURITY / AUTH</div>
+        <h3>JWT Cracking &amp; CSRF PoC Lab</h3>
+        <p>Tested JSON Web Token signature brute-forcing using jwt_tool and constructed automated one-click CSRF Proof-of-Concept (PoC) exploit templates.</p>
+        <div class="tags">
+          <span class="tag">jwt_tool</span>
+          <span class="tag">CSRF</span>
+          <span class="tag">Burp Suite</span>
+          <span class="tag">API Security</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-tag">▱ DISCOVERY / FUZZING</div>
+        <h3>Hidden Endpoint &amp; Parameter Fuzzing</h3>
+        <p>Performed high-speed directory and hidden parameter discovery using ffuf, Arjun, and Kali wordlists to identify unlinked API routes and access control flaws.</p>
+        <div class="tags">
+          <span class="tag">ffuf</span>
+          <span class="tag">Arjun</span>
+          <span class="tag">Kali Linux</span>
+          <span class="tag">Fuzzing</span>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="sec-kicker">04 / LEARNING JOURNEY</div>
+    <h2 class="sec-title">Always learning.</h2>
+    <p class="sec-sub">My structured development roadmap in ethical hacking and application security.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-tag">PHASE 01 · FOUNDATIONS</div>
+        <h3>Build the fundamentals</h3>
+        <p>Strengthened Linux administration, networking protocols, HTTP traffic analysis, and core security concepts.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">PHASE 02 · CURRENT</div>
+        <h3>CSEH &amp; Bug Bounty Labs</h3>
+        <p>Progressing through CSEH with hands-on web/API labs covering XSS, CSRF, IDOR, JWT, and automated recon.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">PHASE 03 · NEXT</div>
+        <h3>Responsible Disclosures</h3>
+        <p>Conducting authorized bug bounty testing, writing clean PoC reports, and expanding security research write-ups.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINAL -->
+  <section id="terminal">
+    <div class="sec-kicker">05 / INTERACTIVE TERMINAL</div>
+    <h2 class="sec-title">Explore my terminal.</h2>
+    <p class="sec-sub">Try commands: <code style="color:var(--accent)">help</code>, <code style="color:var(--accent)">about</code>, <code style="color:var(--accent)">skills</code>, <code style="color:var(--accent)">tools</code>, <code style="color:var(--accent)">projects</code>, <code style="color:var(--accent)">contact</code>, or <code style="color:var(--accent)">clear</code>.</p>
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span style="margin-left:8px;">ZahidOS Portfolio Terminal v1.0</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line">Welcome to ZahidOS Portfolio Terminal v1.0. Type <strong>help</strong> to see available commands.</div>
+        <div class="term-input-row">
+          <span class="prompt">visitor@zahid:~$</span>
+          <input type="text" id="termInput" class="term-input" autocomplete="off" placeholder="Type a command and press Enter..." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-kicker">06 / CONTACT</div>
+    <h2 class="sec-title">Let's connect &amp; learn.</h2>
+    <p class="sec-sub">Open to connecting with cybersecurity learners, researchers, and security teams.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <small>LINKEDIN</small>
+          <strong><a href="https://linkedin.com/in/zahid-hossen-9895b0449" target="_blank" rel="noopener">linkedin.com/in/zahid-hossen-9895b0449 ↗</a></strong>
+        </div>
+        <div class="contact-item">
+          <small>GITHUB</small>
+          <strong><a href="https://github.com/zahidhossen1992" target="_blank" rel="noopener">github.com/zahidhossen1992 ↗</a></strong>
+        </div>
+        <div class="contact-item">
+          <small>EMAIL</small>
+          <strong><a href="mailto:jahidhassanroni@gmail.com">jahidhassanroni@gmail.com</a></strong>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="senderName" placeholder="Your Name" required />
+        <input type="text" id="senderSubject" placeholder="Subject (e.g., Security Collaboration)" required />
+        <textarea id="senderMsg" rows="4" placeholder="Write your message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Prepare Email ↗</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>© Zahid Hossen · Built with curiosity &amp; care.</span>
+    <span>Use skills responsibly · Authorized testing only &nbsp;|&nbsp; <a href="#" style="color:var(--accent)">BACK TO TOP ↑</a></span>
+  </footer>
 </main>
-<footer><div class="container footer-inner"><span>© <span id="year"></span> Zahid Hossen · Built with curiosity & care.</span><a class="backtop" href="#home">BACK TO TOP ↑</a><span>Use skills responsibly · Authorized testing only</span></div></footer>
+
 <script>
-  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕':'☰'});
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-  const output=document.getElementById('terminalOutput'),input=document.getElementById('terminalInput');
-  const responses={
-    help:['Available commands:','  help      Show this command list','  about     About Zahid','  skills    Current learning areas','  projects  Portfolio project ideas','  contact   Contact links','  clear     Clear terminal'],
-    about:['Zahid Hossen — Aspiring Ethical Hacker.','CSEH course: currently in progress.','Practical experience: intermediate.'],
-    skills:['Linux & Networking','Reconnaissance and OSINT fundamentals','Web application security','Authorized penetration-testing labs','Security research and reporting'],
-    projects:['Network Reconnaissance Lab','Web Application Security Notes','Linux Command Practice','Security Learning Journal','Replace these samples with your verified work.'],
-    contact:['LinkedIn: linkedin.com/in/zahid-hossen-9895b0449/','GitHub: github.com/zahidhossen1992']
+  const termBody = document.getElementById('termBody');
+  const termInput = document.getElementById('termInput');
+
+  const responses = {
+    help: "Available commands: about, skills, tools, projects, contact, clear",
+    about: "Zahid Hossen — Aspiring Ethical Hacker & Web/API Security Researcher from Bangladesh (CSEH in progress).",
+    skills: "Linux & Networking, Reconnaissance, Web Security (XSS, CSRF, IDOR), API Security (JWT), PoC Reporting.",
+    tools: "Burp Suite, Nmap, Wireshark, ffuf, XSStrike, jwt_tool, Arjun, Subfinder, httpx.",
+    projects: "1) Subfinder+httpx Recon Pipeline  2) XSS & WAF Bypass Labs  3) JWT & CSRF PoC Lab  4) ffuf/Arjun Fuzzing",
+    contact: "Email: jahidhassanroni@gmail.com | GitHub: github.com/zahidhossen1992 | LinkedIn: linkedin.com/in/zahid-hossen-9895b0449"
   };
-  function runCommand(raw){const cmd=raw.trim().toLowerCase();const prompt=document.createElement('div');prompt.className='line';prompt.innerHTML='<span class="green">visitor@zahid:~$</span> '+escapeHtml(raw);output.appendChild(prompt);if(cmd==='clear'){output.innerHTML='';return}const lines=responses[cmd]||[cmd?'Command not found: '+cmd+'. Type "help".':''];lines.forEach(line=>{const div=document.createElement('div');div.className='line';div.textContent=line;output.appendChild(div)});output.scrollTop=output.scrollHeight}
-  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'){runCommand(input.value);input.value=''}});
-  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const recipient='jahidhassanroni@gmail.com';const subject=encodeURIComponent('Portfolio contact from '+document.getElementById('name').value);const body=encodeURIComponent('From: '+document.getElementById('name').value+' ('+document.getElementById('email').value+')\n\n'+document.getElementById('message').value);window.location.href=`mailto:${recipient}?subject=${subject}&body=${body}`});
+
+  termInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const cmd = termInput.value.trim().toLowerCase();
+      if (!cmd) return;
+      const inputRow = termInput.parentElement;
+
+      const historyLine = document.createElement('div');
+      historyLine.className = 'term-line';
+      historyLine.innerHTML = `<span class="prompt">visitor@zahid:~$</span> ${cmd}`;
+      termBody.insertBefore(historyLine, inputRow);
+
+      if (cmd === 'clear') {
+        Array.from(termBody.querySelectorAll('.term-line')).forEach(el => el.remove());
+      } else {
+        const out = document.createElement('div');
+        out.className = 'term-line';
+        out.style.color = '#8ea4c8';
+        out.textContent = responses[cmd] || `Command not found: ${cmd}. Type 'help' for available commands.`;
+        termBody.insertBefore(out, inputRow);
+      }
+      termInput.value = '';
+    }
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = encodeURIComponent(document.getElementById('senderName').value);
+    const subject = encodeURIComponent(document.getElementById('senderSubject').value + ' — from ' + decodeURIComponent(name));
+    const body = encodeURIComponent(document.getElementById('senderMsg').value);
+    window.location.href = `mailto:jahidhassanroni@gmail.com?subject=${subject}&body=${body}`;
+  });
 </script>
+
 </body>
 </html>
